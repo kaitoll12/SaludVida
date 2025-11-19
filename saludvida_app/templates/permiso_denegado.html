@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-danger text-center">
+    <h3>Acceso denegado</h3>
+    <p>Necesitas ser un usuario autenticado para poder ver el panel administrativo.</p>
+    <a href="/login/" class="btn btn-primary mt-3">Iniciar sesión</a>
+</div>
+{% endblock %}

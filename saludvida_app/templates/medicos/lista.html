@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Médicos</h2>
+    <a href="/medicos/nuevo/" class="btn btn-primary mb-3">Nuevo Médico</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>RUT</th>
+                <th>Especialidad</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for medico in medicos %}
+            <tr>
+                <td>{{ medico.nombre_completo }}</td>
+                <td>{{ medico.rut }}</td>
+                <td>{{ medico.especialidad }}</td>
+                <td>{{ medico.correo }}</td>
+                <td>{{ medico.telefono }}</td>
+                <td>
+                    <a href="{% url 'editar_medico' medico.id %}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{% url 'eliminar_medico' medico.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h3>¿Eliminar?</h3>
+    <p>¿Seguro que deseas eliminar <strong>{{ obj }}</strong>?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button class="btn btn-danger">Eliminar</button>
+        <a href="/medicos/" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
